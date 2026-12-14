@@ -1234,6 +1234,7 @@
   <script>
     (function () {
       const DEFAULT_REPO = "Joacquinat/EliteTeam-Releases";
+      const DEFAULT_WORKER_URL = "https://elite-fcm-relay.nfjoacquinat.workers.dev";
       const RTDB_APP_UPDATE_URL = "https://elite-tm-default-rtdb.firebaseio.com/config/appUpdate.json";
 
       // Theme handling (Light Store default, toggleable to ELITE Dark)
@@ -1278,6 +1279,13 @@
 
       const repo = resolveRepo();
       const directLatestFallback = "https://github.com/" + repo + "/releases/latest/download/EliteTeam.apk";
+      const workerBase = (function () {
+        const params = new URLSearchParams(window.location.search);
+        const w = (params.get("worker") || "").trim().replace(/\/+$/, "");
+        if (/^https:\/\/[a-zA-Z0-9.-]+(\/.*)?$/.test(w)) return w;
+        return DEFAULT_WORKER_URL;
+      })();
+      const streamApkUrl = workerBase + "/apk?repo=" + encodeURIComponent(repo);
 
       const appHeader = document.getElementById("appHeader");
       const ringFill = document.getElementById("ringFill");
@@ -1301,75 +1309,141 @@
       const statusLine = document.getElementById("statusLine");
       const toastEl = document.getElementById("toast");
 
-      let currentSizeLabel = "";
-      let dlTimer = null;
+      let currentDirectUrl = directLatestFallback;
+      let currentSizeBytes = 0;
+      let currentFilename = "EliteTeam.apk";
+      let currentAbortCtrl = null;
+      let readyBlobUrl = null;
       const CIRCUMFERENCE = 2 * Math.PI * 34;
 
       function setApkHref(url) {
+        currentDirectUrl = url;
         downloadBtn.href = url;
-        retryDlBtn.href = url;
+        if (!readyBlobUrl) retryDlBtn.href = url;
       }
       setApkHref(directLatestFallback);
 
-      function resetDownloadUI() {
-        if (dlTimer) {
-          clearInterval(dlTimer);
-          dlTimer = null;
+      function clearBlobUrl() {
+        if (readyBlobUrl) {
+          try { URL.revokeObjectURL(readyBlobUrl); } catch (_) {}
+          readyBlobUrl = null;
         }
+      }
+
+      function resetDownloadUI(withToast) {
+        if (currentAbortCtrl) {
+          currentAbortCtrl.abort();
+          currentAbortCtrl = null;
+        }
+        clearBlobUrl();
         appHeader.classList.remove("is-downloading", "is-spinning");
         dlInfoBanner.classList.remove("show");
         retryDlBtn.classList.remove("show");
+        retryDlBtn.removeAttribute("download");
+        retryDlBtn.href = currentDirectUrl;
+        retryDlBtn.textContent = "Relancer";
+        cancelDlBtn.textContent = "Annuler";
         installBlock.classList.remove("hidden");
         ringFill.style.strokeDashoffset = String(CIRCUMFERENCE);
+        if (withToast) showToast("Téléchargement annulé");
       }
 
-      function startDownloadAnimation() {
-        if (dlTimer) clearInterval(dlTimer);
+      function triggerBlobSave(blobUrl, filename) {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      async function startRealDownload(e) {
+        if (e) e.preventDefault();
+        if (currentAbortCtrl) currentAbortCtrl.abort();
+        clearBlobUrl();
+
+        currentAbortCtrl = new AbortController();
         appHeader.classList.add("is-downloading", "is-spinning");
         installBlock.classList.add("hidden");
         dlInfoBanner.classList.add("show");
         retryDlBtn.classList.remove("show");
+        cancelDlBtn.textContent = "Annuler";
 
-        dlPill.textContent = "En attente…";
-        dlBannerTitle.textContent = "Téléchargement démarré";
-        dlBannerSub.textContent = "Ton navigateur récupère l'APK officiel ELITE TEAM en arrière-plan.";
+        dlPill.textContent = "Connexion…";
+        dlBannerTitle.textContent = "Téléchargement en direct…";
+        dlBannerSub.textContent = "Récupération sécurisée de l'APK sans quitter cette page.";
         ringFill.style.strokeDashoffset = String(CIRCUMFERENCE * 0.78);
 
-        let pct = 0;
-        setTimeout(function () {
-          if (!appHeader.classList.contains("is-downloading")) return;
-          appHeader.classList.remove("is-spinning");
-          dlTimer = setInterval(function () {
-            pct += pct < 45 ? 7 : (pct < 85 ? 5 : 4);
-            if (pct >= 100) {
-              pct = 100;
-              clearInterval(dlTimer);
-              dlTimer = null;
-              ringFill.style.strokeDashoffset = "0";
-              dlPill.textContent = currentSizeLabel ? "100% · " + currentSizeLabel + " prêt" : "Téléchargement lancé ✓";
-              dlBannerTitle.textContent = "Fichier envoyé au navigateur ✓";
-              dlBannerSub.textContent = "Ouvre la notification « Téléchargement terminé » en haut de ton téléphone pour installer ou mettre à jour.";
-              retryDlBtn.classList.add("show");
-              return;
+        try {
+          const res = await fetch(streamApkUrl, { signal: currentAbortCtrl.signal });
+          if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
+
+          const total = Number(res.headers.get("Content-Length")) || currentSizeBytes || 0;
+          const filename = res.headers.get("X-Apk-Filename") || currentFilename || "EliteTeam.apk";
+          const reader = res.body.getReader();
+          const chunks = [];
+          let loaded = 0;
+
+          if (total > 0) appHeader.classList.remove("is-spinning");
+
+          while (true) {
+            const part = await reader.read();
+            if (part.done) break;
+            chunks.push(part.value);
+            loaded += part.value.byteLength;
+
+            if (total > 0) {
+              const pct = Math.min(99, Math.floor((loaded / total) * 100));
+              ringFill.style.strokeDashoffset = (CIRCUMFERENCE * (1 - pct / 100)).toFixed(2);
+              dlPill.textContent = pct + "% · " + formatSize(loaded) + " / " + formatSize(total);
+            } else {
+              dlPill.textContent = formatSize(loaded) + " téléchargés…";
             }
-            const offset = CIRCUMFERENCE * (1 - pct / 100);
-            ringFill.style.strokeDashoffset = offset.toFixed(2);
-            dlPill.textContent = currentSizeLabel ? pct + "% sur " + currentSizeLabel : "Téléchargement… " + pct + "%";
-          }, 120);
-        }, 550);
+          }
+
+          const blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
+          readyBlobUrl = URL.createObjectURL(blob);
+          appHeader.classList.remove("is-spinning");
+          ringFill.style.strokeDashoffset = "0";
+          dlPill.textContent = "100% · " + formatSize(blob.size) + " prêt";
+          dlBannerTitle.textContent = "APK prêt à installer ✓";
+          dlBannerSub.textContent = "Ouvre le fichier téléchargé (ou appuie sur Enregistrer) pour lancer l'installation Android.";
+
+          retryDlBtn.href = readyBlobUrl;
+          retryDlBtn.setAttribute("download", filename);
+          retryDlBtn.textContent = "Enregistrer";
+          retryDlBtn.classList.add("show");
+          cancelDlBtn.textContent = "Fermer";
+          currentAbortCtrl = null;
+
+          triggerBlobSave(readyBlobUrl, filename);
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          currentAbortCtrl = null;
+          appHeader.classList.remove("is-spinning");
+          ringFill.style.strokeDashoffset = "0";
+          dlPill.textContent = "Redirection…";
+          dlBannerTitle.textContent = "Passage au lien direct";
+          dlBannerSub.textContent = "Le relais n'est pas encore actif : téléchargement direct lancé par Chrome.";
+          retryDlBtn.href = currentDirectUrl;
+          retryDlBtn.removeAttribute("download");
+          retryDlBtn.textContent = "Relancer";
+          retryDlBtn.classList.add("show");
+          cancelDlBtn.textContent = "Fermer";
+          window.location.assign(currentDirectUrl);
+        }
       }
 
-      downloadBtn.addEventListener("click", function () {
-        startDownloadAnimation();
-      });
+      downloadBtn.addEventListener("click", startRealDownload);
 
-      retryDlBtn.addEventListener("click", function () {
-        startDownloadAnimation();
+      retryDlBtn.addEventListener("click", function (e) {
+        if (readyBlobUrl) return;
+        startRealDownload(e);
       });
 
       cancelDlBtn.addEventListener("click", function () {
-        resetDownloadUI();
-        showToast("Animation annulée");
+        const wasActive = Boolean(currentAbortCtrl);
+        resetDownloadUI(wasActive);
       });
 
       // About expandable pros
@@ -1501,17 +1575,20 @@
           const buildMatch = String(tag).match(/build\.?(\d+)/i);
           const shortVer = String(tag).replace(/[-_. ]?build\.?\d+/i, "");
 
-          currentSizeLabel = apk && apk.size ? formatSize(apk.size) : "";
+          currentSizeBytes = apk && apk.size ? Number(apk.size) : 0;
+          if (apk && apk.name) currentFilename = apk.name;
+          const sizeLbl = currentSizeBytes > 0 ? formatSize(currentSizeBytes) : "";
+
           statVersion.textContent = shortVer || tag;
           statBuild.textContent = buildMatch ? "Build #" + (100 + Number(buildMatch[1])) : "Dernière version";
-          statSize.textContent = currentSizeLabel || "APK";
+          statSize.textContent = sizeLbl || "APK";
           statDate.textContent = formatDate(data.published_at || data.created_at);
           notesTitle.textContent = "Nouveautés · " + tag;
           releaseNotes.textContent = (data.body || "").trim() || "Version officielle prête à être installée.";
 
           if (apk && apk.browser_download_url) {
             setApkHref(apk.browser_download_url);
-            downloadBtnText.textContent = currentSizeLabel ? "Installer (" + currentSizeLabel + ")" : "Installer l'APK";
+            downloadBtnText.textContent = sizeLbl ? "Installer (" + sizeLbl + ")" : "Installer l'APK";
           } else {
             setApkHref(directLatestFallback);
             downloadBtnText.textContent = "Installer l'APK";
