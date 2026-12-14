@@ -21,7 +21,6 @@
       --accent-text: #FFFFFF;
       --accent-soft: #E8F0FE;
       --accent-soft-text: #0B57D0;
-      --ring-track: #E0E3E7;
       --ok: #137333;
       --warn: #B06000;
       --shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
@@ -42,7 +41,6 @@
       --accent-text: #04131A;
       --accent-soft: rgba(0, 200, 224, 0.14);
       --accent-soft-text: #26E4FF;
-      --ring-track: rgba(148, 163, 184, 0.22);
       --ok: #34D399;
       --warn: #FBBF24;
       --shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
@@ -114,67 +112,17 @@
 
     .theme-btn:hover { border-color: var(--chip-border); }
 
-    /* App Header + Play Store Circular Download Ring */
+    /* App Header (Store style) */
     .app-header {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      position: relative;
-    }
-
-    .app-icon-wrap {
-      width: 78px;
-      height: 78px;
-      min-width: 78px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .progress-svg {
-      position: absolute;
-      inset: 0;
-      width: 78px;
-      height: 78px;
-      transform: rotate(-90deg);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .app-header.is-downloading .progress-svg {
-      opacity: 1;
-    }
-
-    .app-header.is-spinning .progress-svg {
-      animation: spinRing 1.15s linear infinite;
-    }
-
-    @keyframes spinRing {
-      from { transform: rotate(-90deg); }
-      to { transform: rotate(270deg); }
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: var(--ring-track);
-      stroke-width: 3.5;
-    }
-
-    .ring-fill {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      stroke-dasharray: 213.63;
-      stroke-dashoffset: 213.63;
-      transition: stroke-dashoffset 0.18s linear;
+      align-items: flex-start;
+      gap: 18px;
     }
 
     .app-icon {
       width: 76px;
       height: 76px;
+      min-width: 76px;
       border-radius: 18px;
       background: linear-gradient(140deg, #0D1B2A 0%, #06090F 55%, #007C91 100%);
       border: 1.5px solid rgba(38, 228, 255, 0.45);
@@ -184,17 +132,6 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-                  height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-                  border-radius 0.25s ease,
-                  box-shadow 0.25s ease;
-    }
-
-    .app-header.is-downloading .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
 
     .app-icon::after {
@@ -212,168 +149,33 @@
       font-style: italic;
       color: #FFFFFF;
       text-shadow: 0 2px 10px rgba(38, 228, 255, 0.55);
-      transition: font-size 0.25s ease;
-    }
-
-    .app-header.is-downloading .app-icon span {
-      font-size: 25px;
     }
 
     .app-title-block {
       flex: 1;
       min-width: 0;
-    }
-
-    .app-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding-top: 2px;
     }
 
     .app-title {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.2px;
       color: var(--text);
     }
 
-    .app-header.is-downloading .app-title {
-      font-size: 16.5px;
-    }
-
-    .shield-badge {
-      display: none;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .app-header.is-downloading .shield-badge {
-      display: inline-flex;
-    }
-
     .app-dev {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 14px;
       font-weight: 600;
       color: var(--accent);
     }
 
     .app-flags {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 12px;
       color: var(--text-muted);
-    }
-
-    .app-header.is-downloading .app-dev,
-    .app-header.is-downloading .app-flags {
-      display: none;
-    }
-
-    .dl-pill {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 600;
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .app-header.is-downloading .dl-pill {
-      display: inline-flex;
-    }
-
-    .btn-cancel {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid var(--chip-border);
-      background: transparent;
-      color: var(--accent);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-cancel:hover {
-      background: var(--accent-soft);
-    }
-
-    .app-header.is-downloading .btn-cancel {
-      display: inline-flex;
-    }
-
-    /* Play-Store style Download Tip Card */
-    .dl-info-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 16px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--divider);
-    }
-
-    .dl-info-banner.show {
-      display: flex;
-    }
-
-    .dl-info-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .dl-info-icon {
-      color: var(--accent);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .dl-info-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .dl-info-sub {
-      font-size: 12px;
-      color: var(--text-sec);
-      margin-top: 2px;
-    }
-
-    .btn-retry-mini {
-      display: none;
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .btn-retry-mini.show {
-      display: inline-flex;
     }
 
     /* 4-column Store stats strip */
@@ -438,10 +240,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .install-block.hidden {
-      display: none;
     }
 
     .install-row {
@@ -991,40 +789,14 @@
       </button>
     </div>
 
-    <header class="app-header" id="appHeader">
-      <div class="app-icon-wrap">
-        <svg class="progress-svg" viewBox="0 0 78 78" aria-hidden="true">
-          <circle class="ring-track" cx="39" cy="39" r="34"></circle>
-          <circle class="ring-fill" id="ringFill" cx="39" cy="39" r="34"></circle>
-        </svg>
-        <div class="app-icon" aria-hidden="true"><span>Є</span></div>
-      </div>
-
+    <header class="app-header">
+      <div class="app-icon" aria-hidden="true"><span>Є</span></div>
       <div class="app-title-block">
-        <div class="app-title-row">
-          <h1 class="app-title">ELITE TEAM - Rally Fury</h1>
-          <span class="shield-badge" title="Application vérifiée">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-        </div>
+        <h1 class="app-title">ELITE TEAM - Rally Fury</h1>
         <div class="app-dev">ЄΙเัセЄ Official</div>
         <div class="app-flags">Sans publicité • Application officielle de la team</div>
-        <div class="dl-pill" id="dlPill">Préparation…</div>
       </div>
-
-      <button class="btn-cancel" id="cancelDlBtn" type="button">Annuler</button>
     </header>
-
-    <div class="dl-info-banner" id="dlInfoBanner" role="status" aria-live="polite">
-      <div class="dl-info-left">
-        <svg class="dl-info-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <div>
-          <div class="dl-info-title" id="dlBannerTitle">Téléchargement démarré</div>
-          <div class="dl-info-sub" id="dlBannerSub">Ouvre la notification du navigateur dès que l'APK est prêt pour lancer l'installation.</div>
-        </div>
-      </div>
-      <a class="btn-retry-mini" id="retryDlBtn" href="#" rel="noopener noreferrer">Relancer</a>
-    </div>
 
     <section class="stats-strip" aria-label="Informations techniques">
       <div class="stat-item">
@@ -1048,9 +820,9 @@
       </div>
     </section>
 
-    <section class="install-block" id="installBlock">
+    <section class="install-block">
       <div class="install-row">
-        <a class="btn-install" id="downloadBtn" href="#" rel="noopener noreferrer">
+        <a class="btn-install" id="downloadBtn" href="#" download="EliteTeam.apk" rel="noopener noreferrer">
           <span id="downloadBtnText">Installer l'APK</span>
         </a>
         <button class="btn-share-pill" id="copyLinkBtn" type="button" title="Copier le lien d'installation" aria-label="Copier le lien d'installation">
@@ -1058,7 +830,7 @@
         </button>
       </div>
       <div class="install-caption">
-        <span>Déjà installée ? Utilise ce bouton pour mettre à jour — les futures MAJ se font dans l'app.</span>
+        <span>Déjà installée ? Utilise ce bouton pour mettre à jour — les MAJ se font aussi dans l'app.</span>
         <span class="status-pill" id="statusLine">Vérification...</span>
       </div>
     </section>
@@ -1192,14 +964,14 @@
         <div class="step-num">1</div>
         <div>
           <div class="step-main">Appuie sur Installer l'APK</div>
-          <div class="step-sub">Le fichier officiel de la dernière version se télécharge immédiatement.</div>
+          <div class="step-sub">Le fichier officiel se télécharge tout de suite ; appuie sur « Ouvrir » dès qu'il est prêt.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
-          <div class="step-main">Autorise l'installation</div>
-          <div class="step-sub">Ouvre le fichier téléchargé et active « Autoriser depuis cette source » si Android le demande.</div>
+          <div class="step-main">Autorise l'installation (1re fois)</div>
+          <div class="step-sub">Active « Autoriser depuis cette source » si Android le demande, puis confirme Installer.</div>
         </div>
       </div>
       <div class="step">
@@ -1234,7 +1006,6 @@
   <script>
     (function () {
       const DEFAULT_REPO = "Joacquinat/EliteTeam-Releases";
-      const DEFAULT_WORKER_URL = "https://elite-fcm-relay.nfjoacquinat.workers.dev";
       const RTDB_APP_UPDATE_URL = "https://elite-tm-default-rtdb.firebaseio.com/config/appUpdate.json";
 
       // Theme handling (Light Store default, toggleable to ELITE Dark)
@@ -1279,23 +1050,6 @@
 
       const repo = resolveRepo();
       const directLatestFallback = "https://github.com/" + repo + "/releases/latest/download/EliteTeam.apk";
-      const workerBase = (function () {
-        const params = new URLSearchParams(window.location.search);
-        const w = (params.get("worker") || "").trim().replace(/\/+$/, "");
-        if (/^https:\/\/[a-zA-Z0-9.-]+(\/.*)?$/.test(w)) return w;
-        return DEFAULT_WORKER_URL;
-      })();
-      const streamApkUrl = workerBase + "/apk?repo=" + encodeURIComponent(repo);
-
-      const appHeader = document.getElementById("appHeader");
-      const ringFill = document.getElementById("ringFill");
-      const dlPill = document.getElementById("dlPill");
-      const cancelDlBtn = document.getElementById("cancelDlBtn");
-      const dlInfoBanner = document.getElementById("dlInfoBanner");
-      const dlBannerTitle = document.getElementById("dlBannerTitle");
-      const dlBannerSub = document.getElementById("dlBannerSub");
-      const retryDlBtn = document.getElementById("retryDlBtn");
-      const installBlock = document.getElementById("installBlock");
 
       const statVersion = document.getElementById("statVersion");
       const statBuild = document.getElementById("statBuild");
@@ -1309,141 +1063,10 @@
       const statusLine = document.getElementById("statusLine");
       const toastEl = document.getElementById("toast");
 
-      let currentDirectUrl = directLatestFallback;
-      let currentSizeBytes = 0;
-      let currentFilename = "EliteTeam.apk";
-      let currentAbortCtrl = null;
-      let readyBlobUrl = null;
-      const CIRCUMFERENCE = 2 * Math.PI * 34;
+      downloadBtn.href = directLatestFallback;
 
-      function setApkHref(url) {
-        currentDirectUrl = url;
-        downloadBtn.href = url;
-        if (!readyBlobUrl) retryDlBtn.href = url;
-      }
-      setApkHref(directLatestFallback);
-
-      function clearBlobUrl() {
-        if (readyBlobUrl) {
-          try { URL.revokeObjectURL(readyBlobUrl); } catch (_) {}
-          readyBlobUrl = null;
-        }
-      }
-
-      function resetDownloadUI(withToast) {
-        if (currentAbortCtrl) {
-          currentAbortCtrl.abort();
-          currentAbortCtrl = null;
-        }
-        clearBlobUrl();
-        appHeader.classList.remove("is-downloading", "is-spinning");
-        dlInfoBanner.classList.remove("show");
-        retryDlBtn.classList.remove("show");
-        retryDlBtn.removeAttribute("download");
-        retryDlBtn.href = currentDirectUrl;
-        retryDlBtn.textContent = "Relancer";
-        cancelDlBtn.textContent = "Annuler";
-        installBlock.classList.remove("hidden");
-        ringFill.style.strokeDashoffset = String(CIRCUMFERENCE);
-        if (withToast) showToast("Téléchargement annulé");
-      }
-
-      function triggerBlobSave(blobUrl, filename) {
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
-
-      async function startRealDownload(e) {
-        if (e) e.preventDefault();
-        if (currentAbortCtrl) currentAbortCtrl.abort();
-        clearBlobUrl();
-
-        currentAbortCtrl = new AbortController();
-        appHeader.classList.add("is-downloading", "is-spinning");
-        installBlock.classList.add("hidden");
-        dlInfoBanner.classList.add("show");
-        retryDlBtn.classList.remove("show");
-        cancelDlBtn.textContent = "Annuler";
-
-        dlPill.textContent = "Connexion…";
-        dlBannerTitle.textContent = "Téléchargement en direct…";
-        dlBannerSub.textContent = "Récupération sécurisée de l'APK sans quitter cette page.";
-        ringFill.style.strokeDashoffset = String(CIRCUMFERENCE * 0.78);
-
-        try {
-          const res = await fetch(streamApkUrl, { signal: currentAbortCtrl.signal });
-          if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
-
-          const total = Number(res.headers.get("Content-Length")) || currentSizeBytes || 0;
-          const filename = res.headers.get("X-Apk-Filename") || currentFilename || "EliteTeam.apk";
-          const reader = res.body.getReader();
-          const chunks = [];
-          let loaded = 0;
-
-          if (total > 0) appHeader.classList.remove("is-spinning");
-
-          while (true) {
-            const part = await reader.read();
-            if (part.done) break;
-            chunks.push(part.value);
-            loaded += part.value.byteLength;
-
-            if (total > 0) {
-              const pct = Math.min(99, Math.floor((loaded / total) * 100));
-              ringFill.style.strokeDashoffset = (CIRCUMFERENCE * (1 - pct / 100)).toFixed(2);
-              dlPill.textContent = pct + "% · " + formatSize(loaded) + " / " + formatSize(total);
-            } else {
-              dlPill.textContent = formatSize(loaded) + " téléchargés…";
-            }
-          }
-
-          const blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
-          readyBlobUrl = URL.createObjectURL(blob);
-          appHeader.classList.remove("is-spinning");
-          ringFill.style.strokeDashoffset = "0";
-          dlPill.textContent = "100% · " + formatSize(blob.size) + " prêt";
-          dlBannerTitle.textContent = "APK prêt à installer ✓";
-          dlBannerSub.textContent = "Ouvre le fichier téléchargé (ou appuie sur Enregistrer) pour lancer l'installation Android.";
-
-          retryDlBtn.href = readyBlobUrl;
-          retryDlBtn.setAttribute("download", filename);
-          retryDlBtn.textContent = "Enregistrer";
-          retryDlBtn.classList.add("show");
-          cancelDlBtn.textContent = "Fermer";
-          currentAbortCtrl = null;
-
-          triggerBlobSave(readyBlobUrl, filename);
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-          currentAbortCtrl = null;
-          appHeader.classList.remove("is-spinning");
-          ringFill.style.strokeDashoffset = "0";
-          dlPill.textContent = "Redirection…";
-          dlBannerTitle.textContent = "Passage au lien direct";
-          dlBannerSub.textContent = "Le relais n'est pas encore actif : téléchargement direct lancé par Chrome.";
-          retryDlBtn.href = currentDirectUrl;
-          retryDlBtn.removeAttribute("download");
-          retryDlBtn.textContent = "Relancer";
-          retryDlBtn.classList.add("show");
-          cancelDlBtn.textContent = "Fermer";
-          window.location.assign(currentDirectUrl);
-        }
-      }
-
-      downloadBtn.addEventListener("click", startRealDownload);
-
-      retryDlBtn.addEventListener("click", function (e) {
-        if (readyBlobUrl) return;
-        startRealDownload(e);
-      });
-
-      cancelDlBtn.addEventListener("click", function () {
-        const wasActive = Boolean(currentAbortCtrl);
-        resetDownloadUI(wasActive);
+      downloadBtn.addEventListener("click", function () {
+        showToast("Téléchargement lancé ✓ — appuie sur Ouvrir dès qu'il est prêt");
       });
 
       // About expandable pros
@@ -1463,7 +1086,7 @@
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
-        setTimeout(() => toastEl.classList.remove("show"), 2200);
+        setTimeout(() => toastEl.classList.remove("show"), 2600);
       }
 
       copyLinkBtn.addEventListener("click", async function () {
@@ -1574,10 +1197,7 @@
           const tag = data.tag_name || data.name || "Dernière";
           const buildMatch = String(tag).match(/build\.?(\d+)/i);
           const shortVer = String(tag).replace(/[-_. ]?build\.?\d+/i, "");
-
-          currentSizeBytes = apk && apk.size ? Number(apk.size) : 0;
-          if (apk && apk.name) currentFilename = apk.name;
-          const sizeLbl = currentSizeBytes > 0 ? formatSize(currentSizeBytes) : "";
+          const sizeLbl = apk && apk.size ? formatSize(apk.size) : "";
 
           statVersion.textContent = shortVer || tag;
           statBuild.textContent = buildMatch ? "Build #" + (100 + Number(buildMatch[1])) : "Dernière version";
@@ -1587,10 +1207,11 @@
           releaseNotes.textContent = (data.body || "").trim() || "Version officielle prête à être installée.";
 
           if (apk && apk.browser_download_url) {
-            setApkHref(apk.browser_download_url);
+            downloadBtn.href = apk.browser_download_url;
+            if (apk.name) downloadBtn.setAttribute("download", apk.name);
             downloadBtnText.textContent = sizeLbl ? "Installer (" + sizeLbl + ")" : "Installer l'APK";
           } else {
-            setApkHref(directLatestFallback);
+            downloadBtn.href = directLatestFallback;
             downloadBtnText.textContent = "Installer l'APK";
           }
           statusLine.textContent = "Prêt";
@@ -1608,7 +1229,7 @@
               statSize.textContent = "APK";
               statDate.textContent = "Officiel";
               releaseNotes.textContent = (cfg.releaseNotes || "").trim() || "Version officielle prête à être installée.";
-              setApkHref(cfg.apkDownloadUrl || directLatestFallback);
+              downloadBtn.href = cfg.apkDownloadUrl || directLatestFallback;
               statusLine.textContent = "Prêt";
               statusLine.className = "status-pill";
               return;
