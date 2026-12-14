@@ -5,50 +5,346 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06090F" />
   <title>ELITE TEAM · Télécharger l'application Android</title>
+  <meta name="description" content="Télécharge la dernière version officielle de l'application ELITE TEAM (Rally Fury) : matchs en direct, présences, rappels et alertes remplaçants." />
   <style>
-    :root{--bg:#06090F;--cyan:#00C8E0;--cyan-bright:#26E4FF;--emerald:#10B981;--amber:#F59E0B;--text:#F1F5F9;--text-sec:#94A3B8;--text-muted:#64748B;--border:rgba(38,228,255,0.24);--border-soft:rgba(148,163,184,0.16)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:radial-gradient(circle at 15% 12%,rgba(0,200,224,.14),transparent 45%),radial-gradient(circle at 88% 82%,rgba(244,63,94,.1),transparent 42%),var(--bg);color:var(--text);min-height:100vh;line-height:1.5;padding:20px 16px 40px;display:flex;justify-content:center}
-    .container{width:100%;max-width:500px;display:flex;flex-direction:column;gap:16px}
-    .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 8px 6px}
-    .emblem{width:78px;height:78px;border-radius:22px;background:linear-gradient(135deg,#26E4FF,#007C91);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,200,224,.34);border:1.5px solid rgba(255,255,255,.26);margin-bottom:14px;font-weight:900;font-size:38px;color:#fff;font-style:italic}
-    .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.42);color:#34D399;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;margin-bottom:10px}
-    h1{font-size:27px;font-weight:900;letter-spacing:1px;font-style:italic}
-    h1 span{color:var(--cyan-bright)}
-    .subtitle{margin-top:6px;color:var(--text-sec);font-size:13.5px;max-width:390px}
-    .card{background:linear-gradient(180deg,rgba(18,30,48,.92),rgba(13,21,34,.96));border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
-    .card-soft{background:rgba(13,21,34,.85);border:1px solid var(--border-soft);border-radius:18px;padding:16px}
-    .release-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-    .release-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px;color:var(--cyan-bright);margin-bottom:3px}
-    .version-title{font-size:20px;font-weight:900}
-    .pill{background:rgba(0,200,224,.14);border:1px solid rgba(38,228,255,.4);color:var(--cyan-bright);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
-    .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-    .meta-box{background:rgba(6,9,15,.55);border:1px solid var(--border-soft);border-radius:12px;padding:9px 10px;text-align:center}
-    .meta-k{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-    .meta-v{font-size:13px;font-weight:800;color:var(--text);margin-top:2px}
-    .notes{background:rgba(6,9,15,.52);border:1px solid var(--border-soft);border-radius:12px;padding:11px 12px;font-size:12.5px;color:var(--text-sec);margin-bottom:14px;white-space:pre-line;max-height:150px;overflow-y:auto}
-    .btn-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:none;border-radius:15px;background:linear-gradient(135deg,#26E4FF,#00A5BE);color:#04131A;font-size:15px;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,200,224,.28)}
-    .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-    .btn-secondary{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border-soft);color:var(--text-sec);font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;padding:0 10px}
-    .section-title{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--cyan-bright);margin-bottom:12px}
-    .steps{display:flex;flex-direction:column;gap:10px}
-    .step{display:flex;gap:12px;align-items:flex-start}
-    .step-num{width:28px;height:28px;min-width:28px;border-radius:9px;background:rgba(0,200,224,.16);border:1px solid rgba(38,228,255,.35);color:var(--cyan-bright);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
-    .step-title{font-size:13.5px;font-weight:800}
-    .step-desc{font-size:12px;color:var(--text-sec);margin-top:2px}
-    .status-line{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:8px}
-    .status-line.ok{color:var(--emerald)}
-    .status-line.warn{color:var(--amber)}
-    footer{text-align:center;font-size:11px;color:var(--text-muted);padding-top:4px}
+    :root {
+      --bg: #06090F;
+      --bg-card: #0D1522;
+      --bg-elevated: #121E30;
+      --cyan: #00C8E0;
+      --cyan-bright: #26E4FF;
+      --cyan-glow: rgba(0, 200, 224, 0.22);
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --coral: #F43F5E;
+      --text: #F1F5F9;
+      --text-sec: #94A3B8;
+      --text-muted: #64748B;
+      --border: rgba(38, 228, 255, 0.24);
+      --border-soft: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(0, 200, 224, 0.14), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px 8px 6px;
+    }
+
+    .emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #26E4FF, #007C91);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 200, 224, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      margin-bottom: 14px;
+      font-weight: 900;
+      font-size: 38px;
+      color: #fff;
+      font-style: italic;
+    }
+
+    .badge-official {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #34D399;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+
+    h1 span { color: var(--cyan-bright); }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--text-sec);
+      font-size: 13.5px;
+      max-width: 390px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(18, 30, 48, 0.92), rgba(13, 21, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-soft {
+      background: rgba(13, 21, 34, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .release-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .release-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--cyan-bright);
+      margin-bottom: 3px;
+    }
+
+    .version-title {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .pill-android {
+      background: rgba(0, 200, 224, 0.14);
+      border: 1px solid rgba(38, 228, 255, 0.4);
+      color: var(--cyan-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-box {
+      background: rgba(6, 9, 15, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .meta-k {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .meta-v {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .notes {
+      background: rgba(6, 9, 15, 0.52);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      margin-bottom: 14px;
+      white-space: pre-line;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #26E4FF, #00A5BE);
+      color: #04131A;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 200, 224, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sec);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+
+    .btn-secondary:hover { border-color: var(--border); color: var(--text); }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px;
+      background: rgba(0, 200, 224, 0.16);
+      border: 1px solid rgba(38, 228, 255, 0.35);
+      color: var(--cyan-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .feat {
+      background: rgba(6, 9, 15, 0.45);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .feat b {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .feat span {
+      font-size: 11px;
+      color: var(--text-sec);
+    }
+
+    .status-line {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .status-line.ok { color: var(--emerald); }
+    .status-line.warn { color: var(--amber); }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="hero">
       <div class="emblem">Є</div>
-      <div class="badge">● APK Officiel · Android 8.0+</div>
+      <div class="badge-official">● APK Officiel · Android 8.0+</div>
       <h1>ELITE <span>TEAM</span></h1>
-      <p class="subtitle">Application communautaire officielle Rally Fury : matchs VS, trainings, présences, alertes remplaçants et mises à jour intégrées.</p>
+      <p class="subtitle">
+        Application communautaire officielle Rally Fury : matchs VS, trainings, présences, alertes remplaçants et mises à jour intégrées.
+      </p>
     </section>
 
     <section class="card">
@@ -57,13 +353,22 @@
           <div class="release-label">Dernière version disponible</div>
           <div class="version-title" id="versionTitle">Chargement...</div>
         </div>
-        <div class="pill" id="buildPill">Android APK</div>
+        <div class="pill-android" id="buildPill">Android APK</div>
       </div>
 
       <div class="meta-grid">
-        <div class="meta-box"><div class="meta-k">Taille</div><div class="meta-v" id="apkSize">—</div></div>
-        <div class="meta-box"><div class="meta-k">Publication</div><div class="meta-v" id="pubDate">—</div></div>
-        <div class="meta-box"><div class="meta-k">Source</div><div class="meta-v" id="sourceLabel">GitHub</div></div>
+        <div class="meta-box">
+          <div class="meta-k">Taille</div>
+          <div class="meta-v" id="apkSize">—</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-k">Publication</div>
+          <div class="meta-v" id="pubDate">—</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-k">Source</div>
+          <div class="meta-v" id="sourceLabel">GitHub</div>
+        </div>
       </div>
 
       <div class="notes" id="releaseNotes">Vérification de la dernière release officielle...</div>
@@ -74,37 +379,83 @@
       </a>
 
       <div class="btn-row">
-        <a class="btn-secondary" id="allReleasesBtn" href="#" target="_blank" rel="noopener noreferrer">Toutes les versions</a>
-        <button class="btn-secondary" id="copyLinkBtn" type="button">Copier le lien</button>
+        <button class="btn-secondary" id="copyLinkBtn" type="button">
+          Copier le lien
+        </button>
       </div>
+
       <div class="status-line" id="statusLine"></div>
     </section>
 
     <section class="card-soft">
       <div class="section-title">Installation en 3 étapes</div>
       <div class="steps">
-        <div class="step"><div class="step-num">1</div><div><div class="step-title">Télécharge le fichier APK</div><div class="step-desc">Appuie sur le bouton bleu ci-dessus pour récupérer le fichier officiel.</div></div></div>
-        <div class="step"><div class="step-num">2</div><div><div class="step-title">Autorise l'installation</div><div class="step-desc">Ouvre le fichier téléchargé et active « Autoriser depuis cette source » si Android le demande.</div></div></div>
-        <div class="step"><div class="step-num">3</div><div><div class="step-title">Connecte-toi ou inscris-toi</div><div class="step-desc">Entre ton pseudo Rally Fury. Les futures mises à jour se feront directement dans l'app.</div></div></div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Télécharge le fichier APK</div>
+            <div class="step-desc">Appuie sur le bouton bleu ci-dessus pour récupérer le fichier officiel.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Autorise l'installation</div>
+            <div class="step-desc">Ouvre le fichier téléchargé et active « Autoriser depuis cette source » si Android le demande.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Connecte-toi ou inscris-toi</div>
+            <div class="step-desc">Entre ton pseudo Rally Fury. Un admin validera ton accès et les futures mises à jour se feront directement dans l'app.</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <footer>ЄΙเัセЄ TEAM · Vérifie toujours le badge « OFFICIELLE » dans Menu → À propos.</footer>
+    <section class="card-soft">
+      <div class="section-title">Inclus dans l'application</div>
+      <div class="features">
+        <div class="feat">
+          <b>Matchs & Lobby</b>
+          <span>Code lobby déverrouillé dès ta présence confirmée.</span>
+        </div>
+        <div class="feat">
+          <b>Alertes Remplaçants</b>
+          <span>Promotion et appel instantané si un titulaire se désiste.</span>
+        </div>
+        <div class="feat">
+          <b>Push Temps Réel</b>
+          <span>Rappels H-1 / M-15 et annonces même app fermée.</span>
+        </div>
+        <div class="feat">
+          <b>MAJ Intégrées</b>
+          <span>Téléchargement et installation en 1 clic dans l'app.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ЄΙเัセЄ TEAM · Vérifie toujours le badge « OFFICIELLE » dans Menu → À propos.
+    </footer>
   </main>
 
   <script>
     (function () {
-      const DEFAULT_REPO = "Joacquinat/eliteteam-releases";
+      const DEFAULT_REPO = "Joacquinat/EliteTeam-Releases";
       const RTDB_APP_UPDATE_URL = "https://elite-tm-default-rtdb.firebaseio.com/config/appUpdate.json";
 
       function resolveRepo() {
         const params = new URLSearchParams(window.location.search);
         const paramRepo = (params.get("repo") || "").trim().replace(/^\/+|\/+$/g, "");
         if (/^[^/\s]+\/[^/\s]+$/.test(paramRepo)) return paramRepo;
+
         const host = window.location.hostname || "";
         const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
         if (host.endsWith(".github.io") && pathParts.length >= 1) {
-          return host.replace(".github.io", "") + "/" + pathParts[0];
+          const owner = host.replace(".github.io", "");
+          return owner + "/" + pathParts[0];
         }
         return DEFAULT_REPO;
       }
@@ -121,11 +472,9 @@
       const releaseNotes = document.getElementById("releaseNotes");
       const downloadBtn = document.getElementById("downloadBtn");
       const downloadBtnText = document.getElementById("downloadBtnText");
-      const allReleasesBtn = document.getElementById("allReleasesBtn");
       const copyLinkBtn = document.getElementById("copyLinkBtn");
       const statusLine = document.getElementById("statusLine");
 
-      allReleasesBtn.href = releasesPage;
       downloadBtn.href = directLatestFallback;
 
       copyLinkBtn.addEventListener("click", async function () {
@@ -135,7 +484,7 @@
           copyLinkBtn.textContent = "Lien copié ✓";
           setTimeout(() => { copyLinkBtn.textContent = "Copier le lien"; }, 2200);
         } catch {
-          prompt("Copie ce lien :", url);
+          prompt("Copie ce lien de téléchargement :", url);
         }
       });
 
@@ -158,11 +507,13 @@
           const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
             headers: { Accept: "application/vnd.github+json" }
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) throw new Error("GitHub HTTP " + res.status);
           const data = await res.json();
           const assets = Array.isArray(data.assets) ? data.assets : [];
-          const apk = assets.find((a) => /\.apk$/i.test(a.name || "") && /elite/i.test(a.name || "")) ||
-                      assets.find((a) => /\.apk$/i.test(a.name || ""));
+          const apk =
+            assets.find((a) => /\.apk$/i.test(a.name || "") && /elite/i.test(a.name || "")) ||
+            assets.find((a) => /\.apk$/i.test(a.name || ""));
+
           const tag = data.tag_name || data.name || "Dernière version";
           const buildMatch = String(tag).match(/build\.?(\d+)/i);
 
@@ -172,6 +523,7 @@
           pubDate.textContent = formatDate(data.published_at || data.created_at);
           sourceLabel.textContent = "GitHub";
           releaseNotes.textContent = (data.body || "").trim() || "Version officielle prête à être installée.";
+
           if (apk && apk.browser_download_url) {
             downloadBtn.href = apk.browser_download_url;
             downloadBtnText.textContent = "Télécharger " + (apk.name || "l'APK");
@@ -179,10 +531,12 @@
             downloadBtn.href = data.html_url || releasesPage;
             downloadBtnText.textContent = "Ouvrir la release GitHub";
           }
-          statusLine.textContent = "Dernière release détectée automatiquement";
+          statusLine.textContent = "Dernière release détectée automatiquement depuis " + repo;
           statusLine.className = "status-line ok";
           return;
-        } catch (_) {}
+        } catch (_) {
+          // Fallback sur Firebase RTDB config/appUpdate si GitHub API indisponible
+        }
 
         try {
           const fbRes = await fetch(RTDB_APP_UPDATE_URL);
@@ -197,7 +551,7 @@
               releaseNotes.textContent = (cfg.releaseNotes || "").trim() || "Version officielle prête à être installée.";
               downloadBtn.href = cfg.apkDownloadUrl || directLatestFallback;
               downloadBtnText.textContent = "Télécharger l'APK officiel";
-              statusLine.textContent = "Chargé depuis la configuration ELITE TEAM";
+              statusLine.textContent = "Lien de téléchargement chargé depuis la configuration ELITE TEAM.";
               statusLine.className = "status-line ok";
               return;
             }
@@ -205,7 +559,9 @@
         } catch (_) {}
 
         versionTitle.textContent = "Dernière version";
-        releaseNotes.textContent = "Appuie ci-dessous pour télécharger la dernière version officielle.";
+        apkSize.textContent = "APK";
+        pubDate.textContent = "Actuel";
+        releaseNotes.textContent = "Appuie ci-dessous pour télécharger la dernière version publiée sur GitHub Releases.";
         downloadBtn.href = releasesPage + "/latest";
         statusLine.textContent = "Dépôt : " + repo;
         statusLine.className = "status-line warn";
