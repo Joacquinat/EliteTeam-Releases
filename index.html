@@ -1,490 +1,744 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#06090F" />
-  <title>ELITE TEAM · Télécharger l'application Android</title>
-  <meta name="description" content="Télécharge la dernière version officielle de l'application ELITE TEAM (Rally Fury) : matchs en direct, présences, rappels et alertes remplaçants." />
+  <meta name="theme-color" content="#FFFFFF" id="metaThemeColor" />
+  <title>ELITE TEAM · Installer l'application Android</title>
+  <meta name="description" content="Télécharge la dernière version officielle de l'application ELITE TEAM (Rally Fury) : matchs VS, trainings, présences et alertes remplaçants." />
   <style>
     :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-elevated: #F1F5F9;
+      --text: #1F1F1F;
+      --text-sec: #444746;
+      --text-muted: #747775;
+      --divider: #E0E3E7;
+      --chip-border: #C4C7C5;
+      --accent: #0B57D0;
+      --accent-hover: #0842A0;
+      --accent-text: #FFFFFF;
+      --accent-soft: #E8F0FE;
+      --accent-soft-text: #0B57D0;
+      --ok: #137333;
+      --warn: #B06000;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --icon-shadow: 0 4px 14px rgba(11, 87, 208, 0.18);
+    }
+
+    html[data-theme="dark"] {
       --bg: #06090F;
-      --bg-card: #0D1522;
-      --bg-elevated: #121E30;
-      --cyan: #00C8E0;
-      --cyan-bright: #26E4FF;
-      --cyan-glow: rgba(0, 200, 224, 0.22);
-      --emerald: #10B981;
-      --amber: #F59E0B;
-      --coral: #F43F5E;
+      --surface: #0D1522;
+      --surface-elevated: #121E30;
       --text: #F1F5F9;
       --text-sec: #94A3B8;
       --text-muted: #64748B;
-      --border: rgba(38, 228, 255, 0.24);
-      --border-soft: rgba(148, 163, 184, 0.16);
+      --divider: rgba(148, 163, 184, 0.18);
+      --chip-border: rgba(38, 228, 255, 0.28);
+      --accent: #26E4FF;
+      --accent-hover: #00C8E0;
+      --accent-text: #04131A;
+      --accent-soft: rgba(0, 200, 224, 0.14);
+      --accent-soft-text: #26E4FF;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      --icon-shadow: 0 10px 26px rgba(0, 200, 224, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(0, 200, 224, 0.14), transparent 45%),
-        radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.10), transparent 42%),
-        var(--bg);
+      font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding: 20px 16px 40px;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
       display: flex;
       justify-content: center;
     }
 
-    .container {
+    .page {
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
+      padding: 12px 18px 42px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 16px 8px 6px;
-    }
-
-    .emblem {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #26E4FF, #007C91);
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 32px rgba(0, 200, 224, 0.34);
-      border: 1.5px solid rgba(255, 255, 255, 0.26);
-      margin-bottom: 14px;
-      font-weight: 900;
-      font-size: 38px;
-      color: #fff;
-      font-style: italic;
+      justify-content: space-between;
+      padding: 4px 0;
     }
 
-    .badge-official {
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sec);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #34D399;
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    h1 {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      font-style: italic;
-    }
+    .theme-btn:hover { border-color: var(--chip-border); }
 
-    h1 span { color: var(--cyan-bright); }
-
-    .subtitle {
-      margin-top: 6px;
-      color: var(--text-sec);
-      font-size: 13.5px;
-      max-width: 390px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(18, 30, 48, 0.92), rgba(13, 21, 34, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    .card-soft {
-      background: rgba(13, 21, 34, 0.85);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .release-header {
+    .app-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 18px;
     }
 
-    .release-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: var(--cyan-bright);
-      margin-bottom: 3px;
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      min-width: 76px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, #0D1B2A 0%, #06090F 55%, #007C91 100%);
+      border: 1.5px solid rgba(38, 228, 255, 0.45);
+      box-shadow: var(--icon-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .version-title {
-      font-size: 20px;
+    .app-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 20%, rgba(38, 228, 255, 0.32), transparent 58%);
+    }
+
+    .app-icon span {
+      position: relative;
+      z-index: 1;
+      font-size: 40px;
       font-weight: 900;
+      font-style: italic;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(38, 228, 255, 0.55);
     }
 
-    .pill-android {
-      background: rgba(0, 200, 224, 0.14);
-      border: 1px solid rgba(38, 228, 255, 0.4);
-      color: var(--cyan-bright);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
+    .app-title-block {
+      flex: 1;
+      min-width: 0;
+      padding-top: 2px;
+    }
+
+    .app-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .app-dev {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .app-flags {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .stat-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 6px;
+      position: relative;
+    }
+
+    .stat-item + .stat-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--divider);
+    }
+
+    .stat-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
       white-space: nowrap;
     }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .meta-box {
-      background: rgba(6, 9, 15, 0.55);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 9px 10px;
-      text-align: center;
-    }
-
-    .meta-k {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      font-weight: 700;
-    }
-
-    .meta-v {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
+    .stat-sub {
       margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
-    .notes {
-      background: rgba(6, 9, 15, 0.52);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 12.5px;
-      color: var(--text-sec);
-      margin-bottom: 14px;
-      white-space: pre-line;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .btn-primary {
-      display: flex;
+    .badge-age {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 54px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #26E4FF, #00A5BE);
-      color: #04131A;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 200, 224, 0.28);
-      transition: transform 0.12s ease, filter 0.15s ease;
+      border: 1.5px solid var(--text);
+      border-radius: 4px;
+      padding: 0 5px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
     }
 
-    .btn-primary:active { transform: scale(0.985); }
-    .btn-primary:hover { filter: brightness(1.06); }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-soft);
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      padding: 0 10px;
-    }
-
-    .btn-secondary:hover { border-color: var(--border); color: var(--text); }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--cyan-bright);
-      margin-bottom: 12px;
-    }
-
-    .steps {
+    .install-block {
       display: flex;
       flex-direction: column;
+      gap: 7px;
+    }
+
+    .install-row {
+      display: flex;
+      align-items: stretch;
+      gap: 3px;
+    }
+
+    .btn-install {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 999px 6px 6px 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-install:hover { background: var(--accent-hover); }
+    .btn-install:active { transform: scale(0.99); }
+
+    .btn-share-pill {
+      width: 52px;
+      min-height: 46px;
+      border: none;
+      border-radius: 6px 999px 999px 6px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-share-pill:hover { background: var(--accent-hover); }
+    .btn-share-pill:active { transform: scale(0.97); }
+
+    .install-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .status-pill {
+      font-weight: 600;
+      color: var(--ok);
+    }
+    .status-pill.warn { color: var(--warn); }
+
+    .carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .preview-card {
+      min-width: 248px;
+      width: 248px;
+      height: 152px;
+      border-radius: 14px;
+      scroll-snap-align: start;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pv-1 { background: linear-gradient(135deg, #0D1B2A 0%, #0E7490 100%); }
+    .pv-2 { background: linear-gradient(135deg, #1E1B2E 0%, #BE123C 100%); }
+    .pv-3 { background: linear-gradient(135deg, #0F2027 0%, #047857 100%); }
+    .pv-4 { background: linear-gradient(135deg, #172554 0%, #0284C7 100%); }
+
+    .pv-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .pv-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .pv-desc {
+      font-size: 12px;
+      color: rgba(248, 250, 252, 0.86);
+      line-height: 1.35;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .arrow-btn:hover { background: var(--surface-elevated); }
+
+    .about-desc {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .notes-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-sec);
+      white-space: pre-line;
+    }
+
+    .notes-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--chip-border);
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .steps-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .step {
       display: flex;
-      gap: 12px;
       align-items: flex-start;
+      gap: 11px;
     }
 
     .step-num {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      border-radius: 9px;
-      background: rgba(0, 200, 224, 0.16);
-      border: 1px solid rgba(38, 228, 255, 0.35);
-      color: var(--cyan-bright);
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+      font-size: 12px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
+    }
+
+    .step-main {
       font-size: 13px;
-    }
-
-    .step-title {
-      font-size: 13.5px;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--text);
     }
 
-    .step-desc {
+    .step-sub {
       font-size: 12px;
-      color: var(--text-sec);
-      margin-top: 2px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .feat {
-      background: rgba(6, 9, 15, 0.45);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 11px;
-    }
-
-    .feat b {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .feat span {
-      font-size: 11px;
-      color: var(--text-sec);
-    }
-
-    .status-line {
-      font-size: 11.5px;
       color: var(--text-muted);
-      text-align: center;
-      margin-top: 8px;
+      margin-top: 1px;
     }
 
-    .status-line.ok { color: var(--emerald); }
-    .status-line.warn { color: var(--amber); }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1F1F1F;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #26E4FF;
+      color: #04131A;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     footer {
       text-align: center;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      padding-top: 4px;
+      padding-top: 6px;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
-      <div class="emblem">Є</div>
-      <div class="badge-official">● APK Officiel · Android 8.0+</div>
-      <h1>ELITE <span>TEAM</span></h1>
-      <p class="subtitle">
-        Application communautaire officielle Rally Fury : matchs VS, trainings, présences, alertes remplaçants et mises à jour intégrées.
-      </p>
+  <main class="page">
+    <div class="topbar">
+      <div class="brand-mini">
+        <span class="brand-dot"></span>
+        <span>Distribution Officielle</span>
+      </div>
+      <button class="theme-btn" id="themeToggleBtn" type="button" aria-label="Changer de thème">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Mode sombre</span>
+      </button>
+    </div>
+
+    <header class="app-header">
+      <div class="app-icon" aria-hidden="true"><span>Є</span></div>
+      <div class="app-title-block">
+        <h1 class="app-title">ELITE TEAM - Rally Fury</h1>
+        <div class="app-dev">ЄΙเัセЄ Official</div>
+        <div class="app-flags">Sans publicité • Application officielle de la team</div>
+      </div>
+    </header>
+
+    <section class="stats-strip" aria-label="Informations techniques">
+      <div class="stat-item">
+        <div class="stat-top" id="statVersion">Dernière</div>
+        <div class="stat-sub" id="statBuild">Android APK</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-top">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="statSize">APK</span>
+        </div>
+        <div class="stat-sub" id="statDate">Officiel</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-top"><span class="badge-age">8.0+</span></div>
+        <div class="stat-sub">Android requis</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-top" style="color: var(--ok);">✓ Vérifié</div>
+        <div class="stat-sub">Signé ELITE</div>
+      </div>
     </section>
 
-    <section class="card">
-      <div class="release-header">
-        <div>
-          <div class="release-label">Dernière version disponible</div>
-          <div class="version-title" id="versionTitle">Chargement...</div>
-        </div>
-        <div class="pill-android" id="buildPill">Android APK</div>
-      </div>
-
-      <div class="meta-grid">
-        <div class="meta-box">
-          <div class="meta-k">Taille</div>
-          <div class="meta-v" id="apkSize">—</div>
-        </div>
-        <div class="meta-box">
-          <div class="meta-k">Publication</div>
-          <div class="meta-v" id="pubDate">—</div>
-        </div>
-        <div class="meta-box">
-          <div class="meta-k">Source</div>
-          <div class="meta-v" id="sourceLabel">GitHub</div>
-        </div>
-      </div>
-
-      <div class="notes" id="releaseNotes">Vérification de la dernière release officielle...</div>
-
-      <a class="btn-primary" id="downloadBtn" href="#" rel="noopener noreferrer">
-        <span>⬇</span>
-        <span id="downloadBtnText">Télécharger l'APK officiel</span>
-      </a>
-
-      <div class="btn-row">
-        <button class="btn-secondary" id="copyLinkBtn" type="button">
-          Copier le lien
+    <section class="install-block">
+      <div class="install-row">
+        <a class="btn-install" id="downloadBtn" href="#" rel="noopener noreferrer">
+          <span id="downloadBtnText">Installer l'APK</span>
+        </a>
+        <button class="btn-share-pill" id="copyLinkBtn" type="button" title="Copier le lien d'installation" aria-label="Copier le lien d'installation">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
       </div>
-
-      <div class="status-line" id="statusLine"></div>
-    </section>
-
-    <section class="card-soft">
-      <div class="section-title">Installation en 3 étapes</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div>
-            <div class="step-title">Télécharge le fichier APK</div>
-            <div class="step-desc">Appuie sur le bouton bleu ci-dessus pour récupérer le fichier officiel.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div>
-            <div class="step-title">Autorise l'installation</div>
-            <div class="step-desc">Ouvre le fichier téléchargé et active « Autoriser depuis cette source » si Android le demande.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div>
-            <div class="step-title">Connecte-toi ou inscris-toi</div>
-            <div class="step-desc">Entre ton pseudo Rally Fury. Un admin validera ton accès et les futures mises à jour se feront directement dans l'app.</div>
-          </div>
-        </div>
+      <div class="install-caption">
+        <span>Mises à jour automatiques directement dans l'app</span>
+        <span class="status-pill" id="statusLine">Vérification...</span>
       </div>
     </section>
 
-    <section class="card-soft">
-      <div class="section-title">Inclus dans l'application</div>
-      <div class="features">
-        <div class="feat">
-          <b>Matchs & Lobby</b>
-          <span>Code lobby déverrouillé dès ta présence confirmée.</span>
+    <section class="carousel" aria-label="Aperçu des fonctionnalités">
+      <article class="preview-card pv-1">
+        <span class="pv-tag">Matchs & Trainings</span>
+        <div>
+          <div class="pv-title">Lobby & Présences live</div>
+          <div class="pv-desc">Confirme ta présence en 1 clic pour déverrouiller le code lobby et voir la compo complète.</div>
         </div>
-        <div class="feat">
-          <b>Alertes Remplaçants</b>
-          <span>Promotion et appel instantané si un titulaire se désiste.</span>
+      </article>
+      <article class="preview-card pv-2">
+        <span class="pv-tag">Remplaçants</span>
+        <div>
+          <div class="pv-title">Alerte automatique</div>
+          <div class="pv-desc">Un titulaire se désiste ? Les remplaçants reçoivent une alerte ciblée instantanée.</div>
         </div>
-        <div class="feat">
-          <b>Push Temps Réel</b>
-          <span>Rappels H-1 / M-15 et annonces même app fermée.</span>
+      </article>
+      <article class="preview-card pv-3">
+        <span class="pv-tag">Pilotes & Classement</span>
+        <div>
+          <div class="pv-title">Profils & Succès</div>
+          <div class="pv-desc">Suis tes victoires, trophées, véhicule favori et le statut des pilotes en temps réel.</div>
         </div>
-        <div class="feat">
-          <b>MAJ Intégrées</b>
-          <span>Téléchargement et installation en 1 clic dans l'app.</span>
+      </article>
+      <article class="preview-card pv-4">
+        <span class="pv-tag">Mises à jour</span>
+        <div>
+          <div class="pv-title">Installation in-app</div>
+          <div class="pv-desc">Télécharge et installe les nouvelles versions directement depuis l'application.</div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">À propos de cette application</h2>
+        <button class="arrow-btn" id="toggleNotesBtn" type="button" aria-label="Afficher ou masquer les nouveautés">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <p class="about-desc">
+        L'outil officiel de la team ЄΙเัセЄ sur Rally Fury : planification des matchs VS et trainings, gestion des titulaires et remplaçants, rappels push avant départ et espace membres sécurisé.
+      </p>
+
+      <div class="notes-box" id="notesBox">
+        <div class="notes-label" id="notesTitle">Nouveautés de cette version</div>
+        <div id="releaseNotes">Chargement des informations de release...</div>
+      </div>
+
+      <div class="chips-wrap">
+        <span class="chip">Rally Fury</span>
+        <span class="chip">Matchs VS</span>
+        <span class="chip">Trainings</span>
+        <span class="chip">Alertes Remplaçants</span>
+        <span class="chip">Temps réel</span>
+        <span class="chip">Sans pub</span>
+      </div>
+    </section>
+
+    <section class="steps-card">
+      <div class="steps-title">Comment installer l'APK en 30 secondes</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-main">Appuie sur Installer l'APK</div>
+          <div class="step-sub">Le fichier officiel de la dernière version se télécharge immédiatement.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-main">Autorise l'installation</div>
+          <div class="step-sub">Ouvre le fichier téléchargé et active « Autoriser depuis cette source » si Android le demande.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-main">Connecte-toi avec ton pseudo</div>
+          <div class="step-sub">Un admin valide ton accès. Les futures mises à jour se feront directement dans l'app.</div>
         </div>
       </div>
     </section>
 
     <footer>
-      ЄΙเัセЄ TEAM · Vérifie toujours le badge « OFFICIELLE » dans Menu → À propos.
+      ЄΙเัセЄ TEAM · Vérifie le badge « OFFICIELLE » dans Menu → À propos.
     </footer>
   </main>
+
+  <div class="toast" id="toast">Lien copié dans le presse-papiers</div>
 
   <script>
     (function () {
       const DEFAULT_REPO = "Joacquinat/EliteTeam-Releases";
       const RTDB_APP_UPDATE_URL = "https://elite-tm-default-rtdb.firebaseio.com/config/appUpdate.json";
 
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const metaThemeColor = document.getElementById("metaThemeColor");
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        rootEl.setAttribute("data-theme", isDark ? "dark" : "light");
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? "Mode clair" : "Mode sombre";
+        if (metaThemeColor) metaThemeColor.setAttribute("content", isDark ? "#06090F" : "#FFFFFF");
+        try { localStorage.setItem("elite_dl_theme", isDark ? "dark" : "light"); } catch (_) {}
+      }
+
+      let savedTheme = "light";
+      try {
+        const stored = localStorage.getItem("elite_dl_theme");
+        if (stored === "dark" || stored === "light") savedTheme = stored;
+      } catch (_) {}
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener("click", function () {
+        const current = rootEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
       function resolveRepo() {
         const params = new URLSearchParams(window.location.search);
         const paramRepo = (params.get("repo") || "").trim().replace(/^\/+|\/+$/g, "");
         if (/^[^/\s]+\/[^/\s]+$/.test(paramRepo)) return paramRepo;
-
         const host = window.location.hostname || "";
         const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
         if (host.endsWith(".github.io") && pathParts.length >= 1) {
-          const owner = host.replace(".github.io", "");
-          return owner + "/" + pathParts[0];
+          return host.replace(".github.io", "") + "/" + pathParts[0];
         }
         return DEFAULT_REPO;
       }
 
       const repo = resolveRepo();
-      const releasesPage = "https://github.com/" + repo + "/releases";
       const directLatestFallback = "https://github.com/" + repo + "/releases/latest/download/EliteTeam.apk";
 
-      const versionTitle = document.getElementById("versionTitle");
-      const buildPill = document.getElementById("buildPill");
-      const apkSize = document.getElementById("apkSize");
-      const pubDate = document.getElementById("pubDate");
-      const sourceLabel = document.getElementById("sourceLabel");
+      const statVersion = document.getElementById("statVersion");
+      const statBuild = document.getElementById("statBuild");
+      const statSize = document.getElementById("statSize");
+      const statDate = document.getElementById("statDate");
       const releaseNotes = document.getElementById("releaseNotes");
+      const notesTitle = document.getElementById("notesTitle");
+      const notesBox = document.getElementById("notesBox");
+      const toggleNotesBtn = document.getElementById("toggleNotesBtn");
       const downloadBtn = document.getElementById("downloadBtn");
       const downloadBtnText = document.getElementById("downloadBtnText");
       const copyLinkBtn = document.getElementById("copyLinkBtn");
       const statusLine = document.getElementById("statusLine");
+      const toastEl = document.getElementById("toast");
 
       downloadBtn.href = directLatestFallback;
+
+      toggleNotesBtn.addEventListener("click", function () {
+        const hidden = notesBox.style.display === "none";
+        notesBox.style.display = hidden ? "block" : "none";
+      });
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
 
       copyLinkBtn.addEventListener("click", async function () {
         const url = window.location.href;
         try {
           await navigator.clipboard.writeText(url);
-          copyLinkBtn.textContent = "Lien copié ✓";
-          setTimeout(() => { copyLinkBtn.textContent = "Copier le lien"; }, 2200);
+          showToast("Lien d'installation copié ✓");
         } catch {
-          prompt("Copie ce lien de téléchargement :", url);
+          prompt("Copie ce lien :", url);
         }
       });
 
@@ -507,64 +761,58 @@
           const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
             headers: { Accept: "application/vnd.github+json" }
           });
-          if (!res.ok) throw new Error("GitHub HTTP " + res.status);
+          if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           const assets = Array.isArray(data.assets) ? data.assets : [];
           const apk =
             assets.find((a) => /\.apk$/i.test(a.name || "") && /elite/i.test(a.name || "")) ||
             assets.find((a) => /\.apk$/i.test(a.name || ""));
 
-          const tag = data.tag_name || data.name || "Dernière version";
+          const tag = data.tag_name || data.name || "Dernière";
           const buildMatch = String(tag).match(/build\.?(\d+)/i);
+          const shortVer = String(tag).replace(/[-_. ]?build\.?\d+/i, "");
 
-          versionTitle.textContent = tag;
-          buildPill.textContent = buildMatch ? "Build #" + (100 + Number(buildMatch[1])) : "Android APK";
-          apkSize.textContent = apk ? formatSize(apk.size) : "APK";
-          pubDate.textContent = formatDate(data.published_at || data.created_at);
-          sourceLabel.textContent = "GitHub";
+          statVersion.textContent = shortVer || tag;
+          statBuild.textContent = buildMatch ? "Build #" + (100 + Number(buildMatch[1])) : "Dernière version";
+          statSize.textContent = apk ? formatSize(apk.size) : "APK";
+          statDate.textContent = formatDate(data.published_at || data.created_at);
+          notesTitle.textContent = "Nouveautés · " + tag;
           releaseNotes.textContent = (data.body || "").trim() || "Version officielle prête à être installée.";
 
           if (apk && apk.browser_download_url) {
             downloadBtn.href = apk.browser_download_url;
-            downloadBtnText.textContent = "Télécharger " + (apk.name || "l'APK");
+            downloadBtnText.textContent = "Installer (" + (apk.size ? formatSize(apk.size) : "APK") + ")";
           } else {
-            downloadBtn.href = data.html_url || releasesPage;
-            downloadBtnText.textContent = "Ouvrir la release GitHub";
+            downloadBtn.href = directLatestFallback;
+            downloadBtnText.textContent = "Installer l'APK";
           }
-          statusLine.textContent = "Dernière release détectée automatiquement depuis " + repo;
-          statusLine.className = "status-line ok";
+          statusLine.textContent = "Prêt";
+          statusLine.className = "status-pill";
           return;
-        } catch (_) {
-          // Fallback sur Firebase RTDB config/appUpdate si GitHub API indisponible
-        }
+        } catch (_) {}
 
         try {
           const fbRes = await fetch(RTDB_APP_UPDATE_URL);
           if (fbRes.ok) {
             const cfg = await fbRes.json();
             if (cfg && (cfg.apkDownloadUrl || cfg.latestVersionName)) {
-              versionTitle.textContent = cfg.latestVersionName ? "v" + cfg.latestVersionName : "Dernière version";
-              buildPill.textContent = cfg.minVersionCode > 0 ? "Build #" + cfg.minVersionCode : "Android APK";
-              apkSize.textContent = "APK";
-              pubDate.textContent = "Officiel";
-              sourceLabel.textContent = "ELITE";
+              statVersion.textContent = cfg.latestVersionName ? "v" + cfg.latestVersionName : "Dernière";
+              statBuild.textContent = cfg.minVersionCode > 0 ? "Build #" + cfg.minVersionCode : "Android APK";
+              statSize.textContent = "APK";
+              statDate.textContent = "Officiel";
               releaseNotes.textContent = (cfg.releaseNotes || "").trim() || "Version officielle prête à être installée.";
               downloadBtn.href = cfg.apkDownloadUrl || directLatestFallback;
-              downloadBtnText.textContent = "Télécharger l'APK officiel";
-              statusLine.textContent = "Lien de téléchargement chargé depuis la configuration ELITE TEAM.";
-              statusLine.className = "status-line ok";
+              statusLine.textContent = "Prêt";
+              statusLine.className = "status-pill";
               return;
             }
           }
         } catch (_) {}
 
-        versionTitle.textContent = "Dernière version";
-        apkSize.textContent = "APK";
-        pubDate.textContent = "Actuel";
-        releaseNotes.textContent = "Appuie ci-dessous pour télécharger la dernière version publiée sur GitHub Releases.";
-        downloadBtn.href = releasesPage + "/latest";
-        statusLine.textContent = "Dépôt : " + repo;
-        statusLine.className = "status-line warn";
+        statVersion.textContent = "Dernière";
+        releaseNotes.textContent = "Appuie sur Installer l'APK pour récupérer la dernière version officielle.";
+        statusLine.textContent = "Lien direct";
+        statusLine.className = "status-pill warn";
       }
 
       loadLatest();
